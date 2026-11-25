@@ -26,4 +26,35 @@
 
 body > #status:empty{display:none}
 
+.opening-pdf #empty { visibility: hidden; }
+#pdf-loading {
+  position: fixed;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border: 1px solid #cce3e6;
+  border-radius: 12px;
+  background: #fff;
+  color: #144349;
+  box-shadow: 0 8px 28px #1443491a;
+  pointer-events: none;
+}
+#pdf-loading[hidden] { display: none; }
+.pdf-loading-spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid #cce3e6;
+  border-top-color: #00758b;
+  border-radius: 50%;
+  animation: pdf-loading-spin 850ms linear infinite;
+}
+@keyframes pdf-loading-spin { to { transform: rotate(1turn); } }
+@media (prefers-reduced-motion: reduce) {
+  .pdf-loading-spinner { animation: none; }
+}
+
 #empty.welcome h1.welcome-slogan{display:flex;flex-direction:column;gap:13px;margin-bottom:26px;line-height:1.2}#empty.welcome h1.welcome-slogan .slogan-line{display:flex;flex-direction:column;gap:5px}#empty.welcome h1.welcome-slogan .slogan-line:first-child .slogan-cn{color:#153e46}#empty.welcome h1.welcome-slogan .slogan-en{color:#79999d;font-size:12px;font-weight:400;letter-spacing:.02em;line-height:1.4}@media(max-height:720px){#empty.welcome h1.welcome-slogan{gap:8px;margin-bottom:18px}}
